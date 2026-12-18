@@ -1,8 +1,10 @@
 # Sovereignty Simulator
 
 When could you stop working and live on what you own, with bitcoin? This simulator finds your **freedom year**:
-the first year you could stop earning, with what you own paying for your life through 2050. The answer stands in
-cast metal on wet ground at dawn; the sooner it comes, the higher the sun.
+the first year you could stop earning, with what you own paying for your life through 2050 in nine of ten of 1,000
+bitcoin price paths. Beside it stand the year that works in half of them, the year your money would run out, and
+the growth bitcoin needs for the plan to work. The answer stands in cast metal on wet ground at dawn; the sooner it
+comes, the higher the sun.
 
 ## A fork of Bitcoin24
 
@@ -20,18 +22,23 @@ Shirish Jajodia and Chaitanya Jain. It keeps Bitcoin24's history and files as it
   - after 2045, where Bitcoin24 stops, bitcoin grows with the world's other assets, and your inflation and
     bitcoin's yearly growth ease toward 2% (the gap halves every 5 years);
   - the plan ends in 2050: past that, too much will change for the numbers to mean much;
-  - capital gains tax on the bitcoin you sell, from your cost basis and your rate;
+  - two cases where bitcoin loses: Flat (today's price for good) and Broken (down 90% in two years, for good);
+  - every price path starts at bitcoin's live price; without a price the page gives no answer;
+  - 1,000 random price paths around the case you pick, with swings as deep as you set (77% by default);
+  - capital gains tax on the bitcoin and the shares you sell, including shares a strategy swaps for bitcoin today.
+    Pay is take-home pay;
   - borrowing against your bitcoin instead of selling it: interest, a borrowing cap, and the lender's liquidation
     level;
   - swapping part of your bitcoin for STRC, Strategy's variable-rate preferred stock: its dividend rate and its
     return-of-capital tax treatment (sources linked on the page). The borrow and STRC paths sit under OG Mode;
-  - saving in STRC: a share of each year's savings buys STRC at $100. While you work, its dividends buy more
-    STRC; once you are free, they pay your costs first;
+  - saving in STRC: a share of each year's savings buys STRC at its price that year. While you work, its dividends
+    buy more STRC; once you are free, they pay your costs first;
+  - STRC falls when bitcoin falls, and its dividend stops if bitcoin drops under $24,400;
   - Double Dipper: like Double Maxi, but half of what it moves, and half of your savings, go into STRC instead of
     bitcoin;
   - bitcoin maturing: loan rates and STRC's dividend fall in a straight line to the mortgage rate by 2050;
-  - a four-year cycle: bitcoin rises above its path, then falls a chosen share of its price the next year, each
-    fall 15% smaller than the last, so you can see what crashes do to a loan;
+  - a four-year cycle on the one path the chart draws: a high in bitcoin's own high years (2029, 2033 and so on),
+    then a fall the next year, each fall 15% smaller than the last;
   - warnings: numbers in a risky zone turn red, with the reason listed under the results.
 
 This project is not affiliated with Bitcoin24's authors or with Strategy. An illustration, not financial or tax
@@ -51,8 +58,9 @@ Test the model (Node 18 or later, no packages needed):
 node tools/test-sim.mjs
 ```
 
-The tests check the model against the Bitcoin24 workbook's figures, against hand-worked tax, loan, STRC and
-cycle cases, and against the simulator's first version (`reference/v2.html`).
+The tests check the model against the Bitcoin24 workbook's figures, against hand-worked tax, loan, STRC, cycle and
+price-path cases, and against the simulator's first version (`reference/v2.html`). `node tools/fit-swing.mjs` fits
+the swing slider to the volatility of the random paths.
 
 ## Files
 

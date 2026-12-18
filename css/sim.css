@@ -41,12 +41,11 @@ h2 { margin: 6px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font
 .sim-foot p { margin: 0 0 8px; }
 
 /* The Sovereignty simulator: wider than the reading column. The scene stays in view while you move the controls. */
-.sim { max-width: 78rem; margin: 0 auto; padding-inline: 16px; padding-block: clamp(48px, 8vw, 96px); border-block: 1px solid var(--line); }
+.sim { max-width: 78rem; margin: 0 auto; padding-inline: 16px; padding-block: clamp(24px, 4vw, 48px) clamp(48px, 8vw, 96px); }
 .sim-head { max-width: 44rem; margin: 0 auto clamp(28px, 5vw, 48px); }
-.sim-head .kicker { margin: 18px 0 0; }
-.sim-head h2 { margin-top: 4px; }
+.sim-head .kicker { margin: 0; }
+.sim-head h1 { margin: 4px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; text-wrap: balance; }
 .sim-head .byline { margin: -6px 0 18px; }
-.sim-credit { color: var(--muted); font-size: 16px; }
 .sim-grid { display: grid; gap: clamp(28px, 4vw, 52px); align-items: start; }
 .sim-view { display: grid; gap: 16px; min-width: 0; }
 .sim-controls { display: grid; gap: 34px; min-width: 0; }
@@ -67,6 +66,29 @@ h2 { margin: 6px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font
 @media (max-width: 600px) { .sim-scene { margin-inline: -16px; border-radius: 0; border-inline: 0; } }
 .sim-verdict { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; text-wrap: balance; min-height: 2.4em; }
 @media (max-width: 959px) { .sim-verdict { min-height: 3.6em; } }
+
+/* The two years and how long the money lasts: the answer, with its odds. */
+.sim-odds { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.sim-odds div { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.sim-odds dt { font-size: 13px; line-height: 1.35; color: var(--muted); text-wrap: balance; }
+.sim-odds dt { min-height: 2.7em; }
+.sim-odds dd { margin: 0; padding-top: 4px; font: 600 clamp(22px, 2.4vw, 30px)/1.1 "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+#yNine:not(.warn) { color: var(--orange); }
+.sim-odds dd small, .sim-results dd small { display: block; margin-top: 5px; font: 400 12px/1.35 "Figtree", system-ui, sans-serif; color: var(--muted); }
+.sim-odds dd.warn { color: var(--bad); font-size: clamp(18px, 2vw, 24px); }
+@media (max-width: 600px) { .sim-odds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sim-odds div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .sim-odds dt, .sim-results dt { min-height: 0; } .sim-results dt { min-height: 2.7em; } }
+/* The chart and the detail, under the controls. */
+.sim-more { max-width: 60rem; margin: clamp(36px, 5vw, 56px) auto 0; display: grid; gap: 22px; }
+.sim-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* What has to be true: each figure, then what it means. */
+.sim-true { max-width: 60rem; margin: clamp(36px, 5vw, 56px) auto 0; }
+.sim-true dl { margin: 0; border-top: 1px solid var(--line); }
+.sim-true dl > div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 4px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sim-true dt { font: 600 clamp(20px, 2.2vw, 26px)/1.15 "JetBrains Mono", ui-monospace, monospace; color: var(--orange); font-variant-numeric: tabular-nums; }
+.sim-true dd { margin: 0; max-width: 60ch; }
+@media (max-width: 600px) { .sim-true dl > div { grid-template-columns: 1fr; } }
 
 .sim-chart { margin: 0; }
 .sim-chart figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -92,7 +114,8 @@ h2 { margin: 6px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font
 @media (min-width: 560px) { .sim-results { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .sim-results div { margin: 0; display: flex; flex-direction: column; min-width: 0; }
 .sim-results dt { font-size: 13px; line-height: 1.35; color: var(--muted); text-wrap: balance; }
-.sim-results dd { margin: auto 0 0; padding-top: 4px; font: 500 clamp(18px, 1.8vw, 22px)/1.15 "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sim-results dt { min-height: 2.7em; }
+.sim-results dd { margin: 0; padding-top: 4px; font: 500 clamp(18px, 1.8vw, 22px)/1.15 "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 /* Warning zone: numbers that should make you look twice turn red, with the reason listed under the results. */
 .sim .warn, .sim output.warn, .sim-results dd.warn { color: var(--bad); }
@@ -138,6 +161,7 @@ h2 { margin: 6px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font
 .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .seg button[aria-pressed="true"]:focus-visible { outline-color: #140c02; }
 .seg.n5 button { padding: 10px 2px; }
+.seg.cases small { font-size: 12px; }
 @media (max-width: 480px) { .seg.n5 small { font-size: 12px; } .seg.n5 b { font-size: 14px; } }
 
 .sim-adv, .asm, .sim-math { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
@@ -181,6 +205,7 @@ h2 { margin: 6px 0 16px; font-family: "Cormorant Garamond", Georgia, serif; font
 .asm-body legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
 .num { display: grid; grid-template-columns: 1fr auto 2.2em; align-items: center; column-gap: 10px; font-size: 15px; }
 .num input { font: 15px/1.2 "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; width: 5.6em; padding: 6px 8px; margin: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: right; }
+.num input:disabled { opacity: 0.45; }
 .num input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .num i { font-style: normal; font-size: 14px; color: var(--muted); }
 .asm-body .btn { justify-self: start; align-self: end; }
