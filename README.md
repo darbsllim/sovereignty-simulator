@@ -22,9 +22,9 @@ Shirish Jajodia and Chaitanya Jain. It keeps Bitcoin24's history and files as it
   - after 2045, where Bitcoin24 stops, bitcoin grows with the world's other assets, and your inflation and
     bitcoin's yearly growth ease toward 2% (the gap halves every 5 years);
   - the plan ends in 2050: past that, too much will change for the numbers to mean much;
-  - two cases where bitcoin loses: Flat (today's price for good) and Broken (down 90% in two years, for good);
-  - every price path starts at bitcoin's live price; without a price the page gives no answer;
-  - 1,000 random price paths around the case you pick, with swings as deep as you set (77% by default);
+  - two downside stress branches: Flat (today's dollar price) and Broken (down 90% over two years);
+  - every branch starts at bitcoin's live market price (with instant offline fallback);
+  - 1,000 correlated random paths across both bitcoin (77% typical max drawdown by default) and equities (16% historical annual volatility, 0.35 correlation), plus an interactive Quantum Scenario Timeline comparing all five branches side by side;
   - capital gains tax on the bitcoin and the shares you sell, including shares a strategy swaps for bitcoin today.
     Pay is take-home pay;
   - borrowing against your bitcoin instead of selling it: interest, a borrowing cap, and the lender's liquidation
@@ -66,10 +66,8 @@ the swing slider to the volatility of the random paths.
 
 - `index.html`, `css/sim.css`: the page.
 - `js/model.js`: the model, with no page code.
-- `js/ui.js`: the controls, results, chart, warnings and year-by-year table.
-- `js/scene.js`: the sunrise scene, drawn with three.js. The years use Playfair Display's lining figures
-  (`data/sim-glyphs.json`).
-- `vendor/three/`: three.js (MIT licence), only the files the scene uses.
+- `js/ui.js`: the controls, Quantum Scenario Timeline, results, chart, warnings and year-by-year table.
+- `js/scene.js`: zero-dependency WebGL2 sunrise scene (procedural dawn sky, extruded cast-metal Playfair Display lining figures from `data/sim-glyphs.json`, wet Fresnel mirror and HDR bloom).
 - `fonts/`: Cormorant Garamond, Figtree, JetBrains Mono and Playfair Display (SIL Open Font License).
 
 The simulator was first built for the music video [*Can't Print the Proof*](https://sene1337.github.io/cant-print-the-proof/),
