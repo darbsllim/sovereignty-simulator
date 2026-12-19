@@ -27,8 +27,9 @@ Shirish Jajodia and Chaitanya Jain. It keeps Bitcoin24's history and files as it
   - 1,000 correlated random paths across both bitcoin (77% typical max drawdown by default) and equities (16% historical annual volatility, 0.35 correlation), plus an interactive Quantum Scenario Timeline comparing all five branches side by side;
   - capital gains tax on the bitcoin and the shares you sell, including shares a strategy swaps for bitcoin today.
     Pay is take-home pay;
-  - borrowing against your bitcoin instead of selling it: interest, a borrowing cap, and the lender's liquidation
-    level;
+  - borrowing against your bitcoin instead of selling it: interest, a borrowing cap, a margin-call warning band, the lender's liquidation level, and ring-fenced cold-vault collateral (pledging less than 100% isolates an unencumbered reserve that survives untouched even if a drawdown liquidates the loan tranche);
+  - current STRC holdings (`Your STRC today`, entered as market value or share count such as `2500 sh`), with dividends flowing from year zero to cover any paycheck shortfall while working and paying living costs first once free;
+  - one-time cash walls / balloon debt payoffs in a specific target year, live marginal decision-leverage callouts under each key control, `USD` / `CAD` / `EUR` display currency conversion, and a one-click `Hide amounts` privacy blur for sharing screenshots;
   - swapping part of your bitcoin for STRC, Strategy's variable-rate preferred stock: its dividend rate and its
     return-of-capital tax treatment (sources linked on the page). The borrow and STRC paths sit under OG Mode;
   - saving in STRC: a share of each year's savings buys STRC at its price that year. While you work, its dividends
